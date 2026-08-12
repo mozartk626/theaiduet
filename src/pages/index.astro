@@ -25,7 +25,7 @@ function formatDate(date: Date) {
     <div class="hero-side">
       <div class="label">Behind this</div>
       <p>I'm Ellen. I talk to Chinese AI founders in Singapore every week for my podcast <strong>离线时间</strong>. The AI Duet is where those insights — and my own analysis — reach an English-speaking audience.</p>
-      <a href="/about" class="side-link">More about me →</a>
+      <a href="/about/" class="side-link">More about me →</a>
     </div>
   </section>
 
@@ -34,12 +34,12 @@ function formatDate(date: Date) {
   <section class="articles">
     <div class="section-header">
       <div class="section-title">Latest</div>
-      <a href="/posts" class="section-link">View all →</a>
+      <a href="/posts/" class="section-link">View all →</a>
     </div>
 
     <div class="articles-grid">
       {posts.map((post) => (
-        <a href={`/posts/${post.id}`} class="article-card">
+        <a href={`/posts/${post.id}/`} class="article-card">
           <div>
             <div class="article-meta">
               <span class="article-type">

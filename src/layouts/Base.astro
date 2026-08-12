@@ -58,11 +58,33 @@ const ogImageURL = ogImage
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": title,
+      "headline": title.length > 110 ? title.slice(0, 107) + '...' : title,
       "description": description,
+      "image": ogImageURL.href,
       "datePublished": publishDate.toISOString(),
-      "author": { "@type": "Person", "name": "Ellen" },
-      "publisher": { "@type": "Organization", "name": siteName }
+      "dateModified": publishDate.toISOString(),
+      "mainEntityOfPage": { "@type": "WebPage", "@id": canonicalURL.href },
+      "url": canonicalURL.href,
+      "inLanguage": "en",
+      "author": { "@type": "Person", "name": "Ellen", "url": new URL('/about/', Astro.site).href },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "url": Astro.site?.href,
+        "logo": { "@type": "ImageObject", "url": new URL('/logo.svg', Astro.site).href }
+      }
+    })} />
+  )}
+
+  {!article && (
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": siteName,
+      "url": Astro.site?.href,
+      "description": description,
+      "inLanguage": "en",
+      "publisher": { "@type": "Person", "name": "Ellen" }
     })} />
   )}
 </head>
@@ -75,9 +97,9 @@ const ogImageURL = ogImage
         <span class="brand-text">The AI <span>Duet</span></span>
       </a>
       <div class="nav-links">
-        <a href="/posts">Articles</a>
-        <a href="/about">About</a>
-        <a href="/subscribe" class="nav-subscribe">Subscribe</a>
+        <a href="/posts/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/subscribe/" class="nav-subscribe">Subscribe</a>
       </div>
     </div>
   </nav>
@@ -90,9 +112,9 @@ const ogImageURL = ogImage
     <div class="footer-inner">
       <div class="footer-nav">
         <a href="/">Home</a>
-        <a href="/posts">Articles</a>
-        <a href="/about">About</a>
-        <a href="/subscribe">Subscribe</a>
+        <a href="/posts/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/subscribe/">Subscribe</a>
       </div>
       <div class="footer-contact">
         <a href="mailto:ellen@theaiduet.com">ellen@theaiduet.com</a>
