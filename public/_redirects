@@ -1,4 +1,6 @@
-/ https://ellencheng.com/ 301
+/ https://ellencheng.com/podcast/ 301
+/podcast https://ellencheng.com/podcast/ 301
+/podcast/ https://ellencheng.com/podcast/ 301
 /posts https://ellencheng.com/writing/ 301
 /posts/ https://ellencheng.com/writing/ 301
 /about https://ellencheng.com/#about 301
